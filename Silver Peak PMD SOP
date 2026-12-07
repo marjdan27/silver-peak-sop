@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Peak Design Build – Project Management &amp; Delivery SOP v1.2</title>
+<style>
+:root{--bg:#f4f5f7;--paper:#fff;--ink:#1f2933;--mute:#5f6b7a;--acc:#1f4e79;--acc2:#e8f0f8;--line:#d5dbe3;--call:#fff6e0;--calb:#e0a800}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--paper:#1d2128;--ink:#e6e9ee;--mute:#9aa5b4;--acc:#7fb2e5;--acc2:#27323f;--line:#38414d;--call:#33290f;--calb:#e0a800}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+#bar button{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);background:var(--acc2);color:var(--ink);border-radius:6px;cursor:pointer}
+#bar button:hover{border-color:var(--acc)}#bar button.on{background:var(--acc);color:#fff}
+#bar .sp{flex:1}#status{font-size:13px;color:var(--mute)}
+#wrap{display:flex;gap:24px;max-width:1200px;margin:0 auto;padding:20px 14px}
+#toc{width:270px;flex:none;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px;padding-right:6px}
+#toc a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-left:3px solid transparent}
+#toc a:hover{border-color:var(--acc);background:var(--acc2)}#toc a.l1{font-weight:700;margin-top:8px;color:var(--acc)}
+#doc{flex:1;min-width:0;background:var(--paper);padding:48px 56px;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+body.edit #doc{outline:2px dashed transparent}body.edit #doc:focus-within{outline-color:var(--acc2)}
+.cover{text-align:center;padding:40px 0 36px;border-bottom:3px solid var(--acc);margin-bottom:32px}
+.brand{font-size:34px;font-weight:800;letter-spacing:.12em;color:var(--acc);line-height:1.2}
+.cover hr{width:60%;border:0;border-top:2px solid var(--acc);margin:18px auto}
+.title{font-size:24px;letter-spacing:.04em;margin:10px 0;border:0;color:var(--ink)}
+.ver{font-size:20px;font-weight:600;margin:6px 0}.int{color:var(--mute);margin:0}.prep{margin-top:22px}
+h1{font-size:24px;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:6px;margin:44px 0 16px}
+h2{font-size:19px;margin:30px 0 10px;padding:6px 10px;background:var(--acc2);border-left:5px solid var(--acc);border-radius:3px}
+h3{font-size:17px;color:var(--acc);margin:22px 0 8px}h4{font-size:15px;margin:18px 0 6px;color:var(--acc)}
+p{margin:8px 0}.meta{margin:6px 0}.proc{font-weight:700;color:var(--acc);margin:14px 0 4px;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+ol,ul{padding-left:26px;margin:6px 0}li{margin:5px 0}li ul{margin-top:4px}
+.example{margin:6px 0;padding:6px 10px;background:var(--acc2);border-radius:4px;font-size:15px;font-style:italic}
+.callout{margin:14px 0;padding:10px 14px;background:var(--call);border-left:5px solid var(--calb);border-radius:3px}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acc);color:#fff}tr:nth-child(even) td{background:var(--acc2)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:3px 4px;border-radius:4px}.chk:hover{background:var(--acc2)}
+.chk input:disabled{opacity:1}.chk input{margin-top:6px;width:17px;height:17px;flex:none;cursor:pointer}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.foot{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:900px){#toc{display:none}#doc{padding:24px 18px}}
+@media print{body{background:#fff;color:#000}#bar,#toc{display:none}#wrap{display:block;padding:0}#doc{border:0;box-shadow:none;padding:0}
+h1,h2{break-after:avoid}.chk,tr,li{break-inside:avoid}.cover{break-after:page}}
+</style>
+</head>
+<body>
+<div id="bar"><span id="status">Silver Peak Working SOP V1.2</span><span class="sp"></span><button onclick="window.print()">🖨 Print / PDF</button></div>
+<div id="wrap">
+<nav id="toc" aria-label="Contents"></nav>
+<main id="doc" contenteditable="false" spellcheck="false">
+<header class="cover">
+<div class="brand">SILVER PEAK<br>DESIGN BUILD</div><hr>
+<h1 class="title">PROJECT MANAGEMENT &amp; DELIVERY<br>WORKING SOP</h1>
+<p class="ver">Version 1.2</p><p class="int">Internal Company Document</p>
+<p class="prep"><strong>Prepared by:</strong> Mary Jane Mangin</p>
+</header>
+<div id="content">
+<h1>I. DOCUMENT CONTROL</h1>
+<div class="tw"><table><tr><th>Item</th><th>Details</th></tr><tr><td>Document</td><td>Silver Peak Design Build – Project Management &amp; Delivery SOP</td></tr><tr><td>Document ID / Reference</td><td>SOP-PMD-001</td></tr><tr><td>Version / status</td><td>Approved Version 1.2 – Role-based</td></tr><tr><td>Prepared by</td><td>Mary Jane Mangin</td></tr><tr><td>Basis of this revision</td><td>Approved Version 1.1, with role-based wording updates to reflect shared team responsibilities and remove individual names from operational task assignments.</td></tr><tr><td>System reference</td><td>JobTread has been purchased by Silver Peak Design Build. The current implementation focus is migrating existing project documents and completing the initial system setup. Further configuration, workflow alignment, and team adoption will continue as implementation progresses.</td></tr><tr><td>Approval authority</td><td>Bernie Boclaras (approved Version 1.1 on Dec 2, 2026)</td></tr><tr><td>Review cycle</td><td>Recommended annual review and whenever the project workflow or systems materially change</td></tr></table></div>
+<h2>Revision History</h2>
+<div class="tw"><table><tr><th>Version</th><th>Date</th><th>Author</th><th>Description</th></tr><tr><td>0.1</td><td>Nov 3, 2026</td><td>Aina Ester Aspe</td><td>Initial workflow outline and core data collection</td></tr><tr><td>1.0</td><td>Nov 4, 2026</td><td>Mary Jane Mangin</td><td>Reworked into a practical project lifecycle SOP and checklist format</td></tr><tr><td>1.1</td><td>Nov 24, 2026</td><td>Mary Jane Mangin</td><td>Updated based on Bernie Boclaras' review and feedback</td></tr><tr><td>1.2</td><td>Dec 7, 2026</td><td>Mary Jane Mangin</td><td>Updated approved Version 1.1 to use team/function-based responsibilities instead of named operational owners; clarified that task coordination is assigned as needed. No workflow changes intended.</td></tr></table></div>
+<h2>How to Use This SOP</h2>
+<p>This SOP sets out the Silver Peak project workflow, from the first client inquiry through design, construction, closeout, warranty, and post-project follow-up.</p>
+<p>The procedures below describe the approved working process. Where a specific task owner or approval authority has not been formally assigned, the relevant team members should coordinate the task and seek management direction when a decision or approval is required.</p>
+<p>JobTread has already been purchased by Silver Peak Design Build and is currently undergoing initial implementation. Phase 1 focuses on migrating existing project documents and setting up the system.</p>
+<p>While migration and setup are ongoing, the team should continue using the currently approved shared storage and tracking systems for records and daily operations. JobTread will become the primary project management platform as the required setup is completed and the team transitions to using the system.</p>
+<p>Procedures involving JobTread should be updated as its configuration, workflows, and team responsibilities are finalized.</p>
+<div class="callout"><strong>Important note: </strong>This working SOP does not replace signed client or subcontractor agreements, project-specific plans and specifications, permit requirements, professional advice, or applicable laws.</div>
+<h1>II. ROLES AND PROJECT LIFECYCLE</h1>
+<div class="tw"><table><tr><th>Team / function</th><th>Working responsibility</th></tr><tr><td>Management</td><td>Project-fit decisions, project oversight, direction, and approvals within its authority.</td></tr><tr><td>Project coordination team</td><td>Lead follow-up, consultation scheduling, preconstruction coordination, subcontractor documentation, and project records as assigned.</td></tr><tr><td>Design team</td><td>Design scope, specifications, renderings, permit CAD drawings, material and selection coordination, and related design records.</td></tr><tr><td>Finance / administrative support</td><td>Design and construction billing support, payment records, invoice coordination, and financial documentation.</td></tr><tr><td>Project / construction team</td><td>Construction coordination, cost research, schedule updates, site progress, quality coordination, and project closeout support.</td></tr><tr><td>Specialists / engineers</td><td>Architectural, engineering, and other specialist services when required.</td></tr><tr><td>Trade contractors / vendors</td><td>Trade input and bids, required subcontractor documents, applicable trade permits, supply of materials, and contracted work.</td></tr></table></div>
+<p>Responsibilities may be shared across the team depending on project needs. For each project or task, the team should identify the person coordinating the work and arrange backup coverage where needed. Decisions requiring management authority should be referred to management.</p>
+<h2>Project Lifecycle</h2>
+<div class="tw"><table><tr><th>Stage</th><th>What normally happens</th></tr><tr><td>1. Lead</td><td>Inquiry, initial qualification, and consultation scheduling.</td></tr><tr><td>2. Design</td><td>Design agreement, paid design, specifications, renderings, and specialist input.</td></tr><tr><td>3. Bid</td><td>Trade pricing and preparation of the detailed firm construction bid.</td></tr><tr><td>4. Commitment</td><td>Construction agreement and down payment.</td></tr><tr><td>5. Preconstruction</td><td>Permits, subcontractor paperwork, materials, schedule, and readiness checks.</td></tr><tr><td>6. Construction</td><td>Trade coordination, progress updates, quality checks, change management, and billing.</td></tr><tr><td>7. Closeout</td><td>Punch list, final inspections, client walkthrough, and handover.</td></tr><tr><td>8. Financial closeout</td><td>Final cost reconciliation, final invoice, and collection.</td></tr><tr><td>9. Warranty</td><td>Post-completion service requests and warranty records.</td></tr><tr><td>10. Follow-up</td><td>Client feedback and testimonial request when approved.</td></tr></table></div>
+<h1>III. STANDARD OPERATING PROCEDURES</h1>
+<h2>SOP 01 – Lead Intake and Qualification</h2>
+<p class="meta"><strong>Purpose:</strong> Capture the lead and decide whether it is a good fit before spending significant time on design or estimating.</p>
+<p class="meta"><strong>Responsible team:</strong> The team member handling lead intake coordinates the inquiry and consultation scheduling. Management reviews project fit and makes the acceptance decision.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Receive the inquiry by phone, email, or website lead form.</li>
+<li value="2">For phone inquiries, ask the basic project questions and complete the lead form with the information needed for follow-up.</li>
+<li value="3">Review the project location, scope, expected timing, budget if available, and any concerns raised by the client.</li>
+<li value="4">The assigned team members review whether the project fits the company's schedule, location, budget expectations, project needs, and working relationship, with management making the project-fit decision.</li>
+<li value="5">If information is missing, ask the client the additional questions needed to make a decision. One or two follow-up contacts may be needed.</li>
+<li value="6">If a management representative meets the client in person, they may give a preliminary ballpark estimate based on the information available at the meeting.</li>
+<li value="7">For complex or unclear items, the team member handling the inquiry should check with the relevant project or construction team members before following up with the client.</li>
+<li value="8">If the project is accepted, the assigned team member schedules the consultation or site meeting with the appropriate management representative.</li>
+<li value="9">If the project is declined, record the outcome and follow the management-approved decline or follow-up process.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Do not treat the initial ballpark estimate as the detailed firm construction bid.</div>
+<h2>SOP 02 – Design Agreement and Paid Design</h2>
+<p class="meta"><strong>Purpose:</strong> Get the design work authorized and make sure billing expectations are clear before paid design work starts.</p>
+<p class="meta"><strong>Responsible team:</strong> The design team coordinates the design scope with the client. The finance or administrative team member supports billing and records.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Discuss the proposed design scope and services with the client.</li>
+<li value="2">Prepare the design agreement. The current workflow indicates that design may be hourly or fixed bid depending on the project.</li>
+<li value="3">Document the authorized design time and any specialist involvement.</li>
+<li value="4">Obtain the required signatures before starting paid design work.</li>
+<li value="5">The design team develops concepts, specifications, and renderings. Bring in architectural, engineering, or other specialists when needed.</li>
+<li value="6">Arrange property meetings with trade contractors when their input is needed.</li>
+<li value="7">The finance or administrative team member tracks and bills design time in coordination with the project team.</li>
+<li value="8">Keep client decisions and design revisions in the project record.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Estimating and preparation of the detailed firm construction bid are part of the paid design phase when covered by the signed design agreement.</div>
+<h2>SOP 03 – Firm Construction Bid Preparation</h2>
+<p class="meta"><strong>Purpose:</strong> Prepare the detailed construction bid after the design work and trade pricing have been developed.</p>
+<p class="meta"><strong>Responsible team:</strong> The project and estimating team prepares and reviews the bid with input from trade contractors and specialists as needed. Management reviews the bid before it is presented to the client.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Gather the current plans, specifications, selections, and project requirements.</li>
+<li value="2">Arrange trade meetings and request pricing where trade input is needed.</li>
+<li value="3">Research costs and clarify incomplete scope or pricing.</li>
+<li value="4">Keep the initial ballpark estimate separate from the detailed firm construction bid.</li>
+<li value="5">Have relevant trades provide pricing input during design-phase property meetings when needed.</li>
+<li value="6">Prepare the firm construction bid as the final step of the design phase before the construction decision.</li>
+<li value="7">Review scope, pricing, allowances, exclusions, assumptions, and schedule considerations.</li>
+<li value="8">Present the bid to the client and explain important assumptions or unresolved selections.</li>
+<li value="9">If the client accepts, move to the construction agreement. If the client does not proceed, do not complete the remaining permit CAD package unless separately authorized.</li>
+<li value="10">Track estimating time under the design arrangement where applicable.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>The detailed firm construction bid should be presented before the construction agreement is prepared.</div>
+<h2>SOP 04 – Construction Agreement and Project Commitment</h2>
+<p class="meta"><strong>Purpose:</strong> Document the construction commitment and collect the required down payment.</p>
+<p class="meta"><strong>Responsible team:</strong> Management coordinates the construction agreement with the client. The finance or administrative team member supports invoicing and payment records.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Prepare the construction agreement from the accepted bid and agreed scope.</li>
+<li value="2">Review the scope, price, payment schedule, schedule assumptions, allowances, and exclusions.</li>
+<li value="3">Obtain the required signatures.</li>
+<li value="4">Coordinate the down payment invoice and collect the payment required under the agreement.</li>
+<li value="5">Before making commitments that depend on client funding, confirm that the required down payment has been received and recorded.</li>
+<li value="6">Save the signed agreement and record payment status and key commitments.</li>
+<li value="7">Confirm that the project team understands the committed scope.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Any exception to the required funding process should be referred to management.</div>
+<h2>SOP 05 – Permits and Preconstruction Preparation</h2>
+<p class="meta"><strong>Purpose:</strong> Make sure the project is organized and ready before relevant work starts.</p>
+<p class="meta"><strong>Responsible team:</strong> The project coordination team oversees preconstruction readiness. The design team prepares required CAD drawings and permit-related documents. An assigned team member coordinates permit submissions and follow-ups, and collects subcontractor agreements and required insurance documents.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">After construction commitment, the design team completes the required CAD drawings and permit-related documentation for the project.</li>
+<li value="2">Review the project scope and identify the main permit and any additional permits required for the planned work. List the required permits and any documentation needed for submission.</li>
+<li value="3">Confirm the permits required for the project. An assigned team member coordinates the main permit, including submission and tracking through approval. Any additional permit requirements should be identified and coordinated as part of the preconstruction process.</li>
+<li value="4">The assigned team member follows up on the main permit and addresses any missing requirements or delays. Issues that may affect the project schedule should be raised with management.</li>
+<li value="5">Once the selected trades are confirmed, an assigned team member collects a signed subcontractor agreement for each trade and the required insurance documentation, including the separate Additional Insured certificate when required.</li>
+<li value="6">Confirm material orders, lead times, deposits, trade availability, and other schedule dependencies. The assigned team member coordinates material ordering with support from the project team as needed.</li>
+<li value="7">Before work starts, review the construction agreement, required down payment, permit status, subcontractor paperwork, material timing, and trade availability. Any outstanding item that could prevent or delay the start of work should be addressed before the scheduled start date.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Required subcontractor agreements and insurance documents should be complete before the relevant contractor starts work.</div>
+<h2>SOP 06 – Subcontractor and Vendor Management</h2>
+<p class="meta"><strong>Purpose:</strong> Select, onboard, coordinate, and keep records for subcontractors and vendors.</p>
+<p class="meta"><strong>Responsible team:</strong> Management provides direction on contractor selection. The project coordination team handles onboarding documents, and the project team coordinates the work.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Obtain bids and compare scope, pricing, schedule, and exclusions.</li>
+<li value="2">Review qualifications, experience, references, and applicable licensing.</li>
+<li value="3">Confirm the selected contractor and notify the team member coordinating subcontractor onboarding.</li>
+<li value="4">Collect the signed subcontractor agreement, insurance certificates, separate Additional Insured certificate when required, and other required onboarding records.</li>
+<li value="5">Use project meetings and upcoming schedule dates as prompts to start onboarding. The team member coordinating onboarding should confirm with management which trades are expected and their target start dates.</li>
+<li value="6">Do not clear a subcontractor to start until required agreements and insurance documents have been received and checked.</li>
+<li value="7">Before recommending or releasing subcontractor payment, check that required onboarding documents are complete, subject to the company's approved payment process.</li>
+<li value="8">Confirm scope, price, schedule, payment terms, site rules, and permit responsibilities in writing.</li>
+<li value="9">Track insurance/document expiration dates and request updates.</li>
+<li value="10">Monitor work quality, schedule, and completion of contracted scope.</li>
+<li value="11">Document performance concerns and escalate disputes or incomplete work.</li>
+<li value="12">Verify work and supporting documents before recommending payment.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Payment holds or exceptions should follow the company's approved process and management direction.</div>
+<h2>SOP 07 – Purchasing and Material Management</h2>
+<p class="meta"><strong>Purpose:</strong> Make sure materials are approved, ordered on time, delivered correctly, and assigned to the right project.</p>
+<p class="meta"><strong>Responsible team:</strong> The design or project coordination team handles material coordination, with support from other project team members as needed. Purchases must receive the required management approval before commitment.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Review approved plans, specifications, and client selections to identify required materials.</li>
+<li value="2">Confirm the item, quantity, model, size, finish, availability, lead time, and required date.</li>
+<li value="3">Identify long-lead items early and place orders in time to support the schedule when selections, approvals, and funding allow.</li>
+<li value="4">Get supplier quotes and compare pricing, availability, lead time, delivery fees, and terms.</li>
+<li value="5">Obtain the required approval before committing company funds.</li>
+<li value="6">Record the supplier, amount, project, expected delivery, and deposit/balance due.</li>
+<li value="7">Coordinate delivery with the project team and trades.</li>
+<li value="8">Check delivered materials against the order and delivery documents.</li>
+<li value="9">Document damaged, missing, or incorrect materials and coordinate returns, replacements, or credits.</li>
+<li value="10">Assign expenses to the correct project and cost category.</li>
+<li value="11">Track open orders, deposits, credits, and supplier balances.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Do not order from unapproved selections or specifications. Substitutions should be reviewed and approved before ordering.</div>
+<h2>SOP 08 – Project Scheduling and Coordination</h2>
+<p class="meta"><strong>Purpose:</strong> Keep people, materials, and project milestones moving in the right sequence.</p>
+<p class="meta"><strong>Responsible team:</strong> The project team and trade contractors coordinate the schedule. The team identifies a schedule coordinator for each project, with management oversight.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Prepare a preliminary schedule after construction commitment.</li>
+<li value="2">List major milestones, dependencies, target dates, trade sequencing, and material lead times.</li>
+<li value="3">Confirm subcontractor availability and expected start dates.</li>
+<li value="4">Use project update meetings to identify upcoming work and blockers.</li>
+<li value="5">When a project or trade start is discussed for the coming weeks, the team member coordinating subcontractor onboarding should confirm the trade or company and start date with management and begin collecting the required paperwork.</li>
+<li value="6">Keep coordinating upcoming projects while other jobs are still being completed, billed, or closed out.</li>
+<li value="7">Update the schedule when client decisions, permits, material delays, weather, or site conditions affect the work.</li>
+<li value="8">Tell the affected team members, trades, and client about important schedule changes.</li>
+<li value="9">Track delayed or blocked work and identify what decision or resource is needed.</li>
+<li value="10">Keep the current schedule in the designated project system.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Projects may overlap. The schedule should show both current work and upcoming commitments.</div>
+<h2>SOP 09 – Construction Execution and Site Reporting</h2>
+<p class="meta"><strong>Purpose:</strong> Keep construction moving according to the approved scope while maintaining a useful record of progress and issues.</p>
+<p class="meta"><strong>Responsible team:</strong> The project team and relevant trade contractors coordinate and document project activities.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Release work only after the required preconstruction conditions are met.</li>
+<li value="2">Confirm trade schedules, site access, and material deliveries before work begins.</li>
+<li value="3">Monitor progress against the current schedule and approved scope.</li>
+<li value="4">Record significant progress, trades on site, deliveries, delays, weather impacts, and issues.</li>
+<li value="5">Take photos of key milestones and concealed work before it is covered when appropriate.</li>
+<li value="6">Team members should send project photos by email when needed for project records, progress updates, or potential company marketing use.</li>
+<li value="7">Save the photos in the appropriate project folder in Google Drive so they can be accessed as part of the project record.</li>
+<li value="8">Obtain required client permission and management clearance before using identifiable project photos or project details publicly.</li>
+<li value="9">Escalate decisions, cost impacts, quality concerns, and schedule risks.</li>
+<li value="10">Provide progress information to the finance or administrative team member for billing and progress payment purposes.</li>
+<li value="11">Keep important client instructions, approvals, and project decisions in written form for future reference.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Separate internal project documentation from photos that have been cleared for public marketing use.</div>
+<h2>SOP 10 – Quality Control and Construction Inspections</h2>
+<p class="meta"><strong>Purpose:</strong> Check completed work against the approved plans, specifications, contract requirements, and applicable standards.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned project lead coordinates quality checks with trade contractors and qualified inspectors.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Identify quality expectations and inspection points during preconstruction.</li>
+<li value="2">Review the current plans, specifications, selections, and details with the team.</li>
+<li value="3">Check work at appropriate milestones.</li>
+<li value="4">Where practical, inspect work before it is concealed.</li>
+<li value="5">Check materials, installation, workmanship, and the interfaces between trades.</li>
+<li value="6">When a deficiency is found, record its location, description, photo, responsible party, and target correction date.</li>
+<li value="7">Assign corrective work and follow up until it is completed.</li>
+<li value="8">Keep inspection reports, approvals, and corrective-action records.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>This procedure supports project quality control but does not replace inspections required by building officials or licensed professionals.</div>
+<h2>SOP 11 – Site Safety and Risk Management</h2>
+<p class="meta"><strong>Purpose:</strong> Identify and report site hazards, incidents, and conditions that could affect people or the project.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned project team coordinates site safety communication and records. Contractors retain their applicable safety obligations.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Before work starts, check the site for obvious hazards, access issues, weather concerns, and conditions that could affect the work.</li>
+<li value="2">Communicate site access rules, emergency contacts, and applicable safety expectations.</li>
+<li value="3">Confirm that required protective equipment, barriers, signage, and safety measures are being addressed.</li>
+<li value="4">Keep access routes and work areas reasonably organized.</li>
+<li value="5">Report incidents, injuries, property damage, and near misses promptly.</li>
+<li value="6">Document the date, location, people involved, what happened, photos, and immediate actions.</li>
+<li value="7">Escalate serious incidents and follow the applicable reporting requirements.</li>
+<li value="8">Assign corrective actions and retain the related records.</li>
+<li value="9">Review weather and site-specific risks when they may affect planned work.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Management should adopt a separate safety program appropriate to company operations and applicable law.</div>
+<h2>SOP 12 – Progress Billing and Invoicing</h2>
+<p class="meta"><strong>Purpose:</strong> Bill the client according to the agreement and the progress actually completed.</p>
+<p class="meta"><strong>Responsible team:</strong> The finance or administrative team member coordinates billing with the project team and management.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Review the payment schedule or billing milestones for the project.</li>
+<li value="2">Stay informed during both design and construction so hourly design work and completed construction phases are billed promptly.</li>
+<li value="3">Obtain progress updates from management and the relevant project team members.</li>
+<li value="4">For bid-based construction jobs, compare reported progress with the project's payment schedule and identify the next billing milestone.<div class="example">Example: if the team reports that the slab is complete and framing is about to begin, check whether the framing progress invoice is the next billing trigger.</div></li>
+<li value="5">Confirm that the billing trigger has been met.</li>
+<li value="6">Confirm completed work and approved changes included in the billing period.</li>
+<li value="7">Prepare the progress invoice under the agreement.</li>
+<li value="8">Review the invoice amount and supporting details before issuing.</li>
+<li value="9">Record the invoice date, amount, due date, and payment status.</li>
+<li value="10">Monitor collections and escalate overdue or disputed balances.</li>
+<li value="11">Reconcile payments to the correct project and invoice.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Do not bill a progress milestone simply because it is expected; confirm the contract trigger and actual progress.</div>
+<h2>SOP 13 – Change Order Management</h2>
+<p class="meta"><strong>Purpose:</strong> Make sure changes are identified, priced, approved, communicated, and billed.</p>
+<p class="meta"><strong>Responsible team:</strong> Management coordinates change decisions with the client. The finance or administrative team member supports related billing and records.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Identify requested or required changes to the approved scope.</li>
+<li value="2">Write down what is changing, why, what work is affected, and any schedule or material impact.</li>
+<li value="3">Get pricing and schedule input from the affected trades or suppliers.</li>
+<li value="4">Prepare a written change record showing the scope and cost impact.</li>
+<li value="5">Present the change to the client and obtain approval before proceeding, except where management directs a different approach for urgent conditions.</li>
+<li value="6">Keep the client's approval in the project record. Where the approved process permits written communication in place of a signed form, retain the client's written confirmation identifying the additional work and cost.</li>
+<li value="7">Use the formal Change Order Agreement Form when required by management or the applicable contract.</li>
+<li value="8">Communicate approved changes to the team and affected trades.</li>
+<li value="9">Update the budget, schedule, and billing records.</li>
+<li value="10">Include approved change charges in billing and final reconciliation.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Follow the executed construction agreement and management direction on the required approval method. Do not apply an unapproved dollar threshold.</div>
+<h2>SOP 14 – Project Completion and Punch List</h2>
+<p class="meta"><strong>Purpose:</strong> Identify and close incomplete or corrective work before handover.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned project lead coordinates the work with the project team and relevant trade contractors.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Schedule an internal completion walkthrough as the project approaches completion.</li>
+<li value="2">Review the work against the agreement, approved plans, specifications, selections, and approved changes.</li>
+<li value="3">Create a punch list with the location, description, responsible party, and target date for each item.</li>
+<li value="4">Attach photos or other evidence where useful.</li>
+<li value="5">Record and assign punch-list items in JobTread once the relevant project setup and workflow are available. During the implementation period, continue using the currently approved project tracker or storage system.</li>
+<li value="6">Coordinate trade return visits, access, and materials.</li>
+<li value="7">Monitor open items and update their status.</li>
+<li value="8">Complete a follow-up review to verify corrections.</li>
+<li value="9">If an item will remain open after handover, document the agreed action, owner, and target date and obtain the appropriate management/client agreement.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Every punch-list item should have an owner and a clear next step.</div>
+<h2>SOP 15 – Final Inspections, Acceptance and Client Handover</h2>
+<p class="meta"><strong>Purpose:</strong> Confirm the project is ready for handover and give the client the documents and information they need.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned project lead coordinates handover with the design and administrative team members. The team identifies a handover coordinator for each project.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Confirm construction work and punch-list items are complete or formally documented.</li>
+<li value="2">Confirm applicable final inspections, approvals, certificates, and permit closeout requirements have been addressed.</li>
+<li value="3">Gather available final plans, manuals, equipment information, manufacturer warranties, maintenance guidance, and relevant inspection/permit records.</li>
+<li value="4">Schedule the final client walkthrough.</li>
+<li value="5">Walk through the project and demonstrate relevant systems, fixtures, and equipment where appropriate.</li>
+<li value="6">Explain maintenance responsibilities and how the client can submit service or warranty requests.</li>
+<li value="7">Record client questions, concerns, and remaining agreed items.</li>
+<li value="8">Obtain written acknowledgment of handover or record the date and method of delivery.</li>
+<li value="9">Upload the final documents and handover records to the project file.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Only list documents, approvals, certificates, or warranties that have actually been obtained and verified.</div>
+<h2>SOP 16 – Final Billing and Financial Closeout</h2>
+<p class="meta"><strong>Purpose:</strong> Reconcile the project's financial records and complete the final billing and closeout.</p>
+<p class="meta"><strong>Responsible team:</strong> The finance or administrative team member coordinates financial closeout with the project team and management.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Review project costs, vendor invoices, subcontractor charges, and outstanding commitments.</li>
+<li value="2">Check that approved changes appear in the project financial records.</li>
+<li value="3">Reconcile client billings, payments, credits, and outstanding balances.</li>
+<li value="4">Identify unbilled work, unresolved costs, supplier credits, and disputed charges.</li>
+<li value="5">Prepare and review the final client invoice under the contract.</li>
+<li value="6">Coordinate collection of the outstanding balance.</li>
+<li value="7">Record final payment or document the remaining balance and collection plan.</li>
+<li value="8">Update the project budget and final cost summary.</li>
+<li value="9">Confirm financial closeout with the appropriate management representative.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Do not mark a project financially closed while known material balances or unresolved costs remain undocumented.</div>
+<h2>SOP 17 – Warranty and Post-Construction Service</h2>
+<p class="meta"><strong>Purpose:</strong> Receive, assess, assign, track, and close post-completion service requests.</p>
+<p class="meta"><strong>Responsible team:</strong> An assigned team member coordinates warranty requests and records. Management reviews coverage and decisions, while relevant trades and suppliers handle approved repairs.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Before handover, identify the workmanship, manufacturer, supplier, and subcontractor warranties that apply.</li>
+<li value="2">Collect warranty documents and record coverage, exclusions, start/expiration dates, claim requirements, and responsible provider.</li>
+<li value="3">Have management confirm the company's obligations under the signed construction agreement and applicable law.</li>
+<li value="4">Include applicable warranty documents and service instructions in the handover package.</li>
+<li value="5">Explain how the client submits a service request and what information is needed.</li>
+<li value="6">Log each request with the client, project address, date, description, photos, urgency, and contact details.</li>
+<li value="7">Review the agreement and warranty terms before deciding whether the request may be covered.</li>
+<li value="8">Arrange an inspection or request additional information when needed. Do not promise coverage before review.</li>
+<li value="9">Determine whether the issue may involve workmanship, product failure, maintenance, normal wear, damage, or work outside company responsibility.</li>
+<li value="10">Communicate the assessment and next steps. Obtain approval and pricing for non-warranty work.</li>
+<li value="11">Assign approved work and coordinate scheduling with the client and responsible trade.</li>
+<li value="12">Document work performed, materials, photos, and completion date.</li>
+<li value="13">Confirm with the client that the reported issue has been addressed and close the service record.</li>
+<li value="14">Track open requests, recurring issues, and upcoming warranty expirations.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Do not assume a standard warranty period. Confirm the actual duration, scope, exclusions, response expectations, and legal obligations from the agreement and applicable requirements.</div>
+<h2>SOP 18 – Client Communication and Project Updates</h2>
+<p class="meta"><strong>Purpose:</strong> Keep clients informed and make sure important decisions and commitments are recorded.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned client-facing team member coordinates updates with support from the project team. Management handles decisions requiring its authority.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Confirm the primary client contact and preferred communication method at project start.</li>
+<li value="2">Set expectations for routine updates and how urgent matters should be handled.</li>
+<li value="3">Provide updates on progress, milestones, decisions needed, and known delays.</li>
+<li value="4">Communicate material substitutions, schedule changes, site issues, and cost impacts promptly.</li>
+<li value="5">Keep important instructions, approvals, and commitments in writing.</li>
+<li value="6">Record significant communications in the project record.</li>
+<li value="7">Escalate unresolved concerns, complaints, or scope disputes.</li>
+<li value="8">After an issue is resolved, close the loop with the client and record the outcome.</li>
+</ol>
+<div class="callout"><strong>Important note: </strong>Important client decisions should not remain only in a personal inbox or verbal conversation; keep the project record updated.</div>
+<h2>SOP 19 – Project Records and JobTread Administration</h2>
+<p class="meta"><strong>Purpose:</strong> Keep project information organized so the team can find the current documents and history when needed.</p>
+<p class="meta"><strong>Responsible team:</strong> The team members maintaining project records and administering JobTread coordinate this process. A project administrator may be assigned as needed.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Create or confirm the project record when the opportunity advances.</li>
+<li value="2">Use consistent project naming and accurate client, site, and contact details.</li>
+<li value="3">Organize project documents, including agreements, bids, plans, specifications, selections, permits, insurance, purchase records, invoices, change approvals, photos, inspection records, punch lists, and handover documents.<ul><li>Maintain the three primary contract documents in the project record: Design Agreement, Construction Agreement, and Change Order Agreement Form.</li><li>Store progress photos collected from team members in the project record, distinguishing internal project documentation from photos approved for public marketing use.</li></ul></li>
+<li value="4">Identify current document versions and avoid relying on outdated drawings or specifications.</li>
+<li value="5">Record important decisions, assigned tasks, due dates, and follow-up actions.</li>
+<li value="6">During the current JobTread implementation phase, continue organizing and maintaining project records using the approved company storage and tracking systems.</li>
+<li value="7">As part of Phase 1, migrate existing project documents and information into JobTread. Review documents before migration to ensure they are properly named, organized, and saved under the correct project.</li>
+<li value="8">Set up the required project structure, folders, templates, and other system components based on Silver Peak's existing project workflow.</li>
+<li value="9">Review migrated documents and project information to check that files are complete, accessible, and assigned to the correct project.</li>
+<li value="10">Once the required setup is completed, transition the applicable project records and workflows to JobTread in accordance with the agreed implementation process.</li>
+<li value="11">Limit access to confidential client, financial, and company information according to assigned responsibilities.</li>
+<li value="12">At project closeout, confirm that the project file is complete and that required records are properly stored.</li>
+</ol>
+<div class="callout"><strong>Key control / note:</strong> JobTread implementation is ongoing. Until the document migration and system setup are completed, the currently approved storage and tracking systems remain in use. Avoid maintaining conflicting or duplicate records without a clear reason. The team should follow the agreed transition process when JobTread is ready for regular operational use.</div>
+<h2>SOP 20 – Post-Project Follow-Up and Client Testimonial</h2>
+<p class="meta"><strong>Purpose:</strong> Maintain the client relationship after handover and request feedback when appropriate.</p>
+<p class="meta"><strong>Responsible team:</strong> The assigned client-facing or marketing team member coordinates follow-up, with management approval where required.</p>
+<p class="proc">Procedure</p>
+<ol>
+<li value="1">Confirm handover has occurred and immediate follow-up items are addressed.</li>
+<li value="2">Obtain management approval before contacting the client for feedback or a testimonial.</li>
+<li value="3">Contact the client using the approved communication method.</li>
+<li value="4">Ask for feedback or a testimonial without pressuring the client.</li>
+<li value="5">Record the feedback and send any concern or service request to the responsible person.</li>
+<li value="6">Obtain permission before using the client's name, photos, project details, or testimonial for marketing.</li>
+<li value="7">Record the follow-up outcome in the project record.</li>
+</ol>
+<div class="callout"><strong>Important note: Management approval is required before requesting a testimonial.</strong></div>
+<h1>IV. MASTER PROJECT CHECKLISTS</h1>
+<p>Use these checklists as working controls. Adjust them to the actual contract, scope, project type, and management-approved requirements.</p>
+<h2>A. Lead Intake and Qualification</h2>
+<div class="chk"><input type="checkbox" disabled><span>Lead source and date recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client contact details captured</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Project address/location recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Project scope and needs summarized</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Budget and timing discussed where possible</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Initial project-fit review completed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Management's project-fit decision recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Consultation scheduled or lead disposition recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Follow-up questions and project-fit decision recorded where needed</span></div>
+<h2>B. Design and Bid</h2>
+<div class="chk"><input type="checkbox" disabled><span>Design scope defined</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Design agreement prepared and signed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Billing method and specialist involvement documented</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Design inputs/specifications collected</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Trade meetings/pricing input completed as needed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Design hours tracked</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Authorized design time and estimating tracked under the design agreement</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Specifications/spec sheets and renderings completed as applicable</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Firm construction bid reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client decision recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Remaining permit CAD work completed only after client proceeds, unless separately authorized</span></div>
+<h2>C. Construction Commitment and Preconstruction</h2>
+<div class="chk"><input type="checkbox" disabled><span>Accepted bid confirmed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Construction agreement signed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Down payment invoice issued</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Down payment received/recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Permit responsibilities identified</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Permit CAD package completed as required</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Main permit submission owner confirmed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Trade permit responsibilities confirmed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Trade permit status confirmed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Signed subcontractor agreement obtained for each selected trade</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Additional Insured certificate identifying Silver Peak obtained as required</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Required subcontractor paperwork completed before start</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Subcontractor insurance documents reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Trade start dates confirmed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Material orders and lead times reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Long-lead materials identified and ordered early enough to support the schedule</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Pre-start readiness review completed</span></div>
+<h2>D. Construction and Project Controls</h2>
+<div class="chk"><input type="checkbox" disabled><span>Current plans/specifications available to team</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Project schedule updated</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Trade sequencing coordinated</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Site access and safety expectations communicated</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Progress updates recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Upcoming subcontractor paperwork initiated from project meeting/schedule updates</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Progress photos collected and filed; marketing use separately cleared</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Material deliveries checked</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Quality inspections/checks documented</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Concealed work documented where appropriate</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client decisions and approvals retained</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Change orders approved and recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Approval record identifies the work and cost</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Progress billing trigger reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Finance or administrative support reviewed the progress payment schedule and anticipated next billing milestone</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Invoices and payments tracked</span></div>
+<h2>E. Project Completion and Punch List</h2>
+<div class="chk"><input type="checkbox" disabled><span>Internal completion walkthrough completed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Work checked against contract and approved plans</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Punch list prepared</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Each item assigned to an owner</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Target completion dates recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Photos/evidence attached where useful</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Corrections completed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Corrections verified</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Remaining items documented and agreed</span></div>
+<h2>F. Final Inspection and Client Handover</h2>
+<div class="chk"><input type="checkbox" disabled><span>Applicable final inspections/approvals addressed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Required permit closeout records obtained</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Final client walkthrough scheduled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client walkthrough completed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Equipment/systems demonstrated where appropriate</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Final plans/documents compiled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Manuals and product information compiled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Warranty documents compiled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Maintenance guidance provided</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Service request process explained</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client acknowledgment recorded</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Handover records filed</span></div>
+<h2>G. Financial Closeout</h2>
+<div class="chk"><input type="checkbox" disabled><span>Vendor and subcontractor invoices reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Committed costs checked</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Approved change orders reconciled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client invoices reconciled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Payments and credits reconciled</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Unbilled work reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Final invoice issued</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Final payment received or balance documented</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Final cost summary updated</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Financial closeout confirmed</span></div>
+<h2>H. Warranty and Post-Project</h2>
+<div class="chk"><input type="checkbox" disabled><span>Warranty terms verified from agreement</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Warranty documents delivered</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Warranty start/expiration information recorded where applicable</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Warranty contact/request process explained</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Open service requests logged</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Requests assessed and assigned</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Repairs documented and verified</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Client follow-up completed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Testimonial request approved by management</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Marketing consent obtained before public use</span></div>
+<h2>I. JobTread Implementation – Phase 1 Checklist</h2>
+<h4><strong>Document Migration</strong></h4>
+<div class="chk"><input type="checkbox" disabled><span>Existing Project documents identified for migration</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Documents reviewed and organized by project</span></div>
+<div class="chk"><input type="checkbox" disabled><span>File naming and document categories standardized</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Duplicate and outdated documents identified</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Required documents uploaded to JobTread</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Migrated documents checked for completeness and accuracy</span></div>
+<h4><strong>        System Setup</strong></h4>
+<div class="chk"><input type="checkbox" disabled><span>Company and project structure reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Project naming conventions established</span></div>
+<div class="chk"><input type="checkbox" disabled><span>User accounts and permissions reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Initial project records created</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Required templates and settings reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Relevant JobTread features identified for configuration</span></div>
+<h4><strong>        Review and Readiness</strong></h4>
+<div class="chk"><input type="checkbox" disabled><span>Migrated documents checked and accessible</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Initial system setup reviewed</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Outstanding setup requirements documented</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Workflow configuration reviewed with management</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Team familiarization and transition requirements identified</span></div>
+<div class="chk"><input type="checkbox" disabled><span>Phase 1 implementation progress reviewed</span></div>
+<h1>V. JOBTREAD IMPLEMENTATION – PHASE 1</h1>
+<p>The JobTread has been purchased by Silver Peak Design Build and is currently in its initial implementation phase. The immediate priority is migrating existing project documents and setting up the system to support the company's project management and delivery processes.</p>
+<p>The implementation will be carried out in stages. The current focus is on organizing existing information, establishing the project structure, and configuring the system before transitioning the team to regular use.</p>
+<h3>Phase 1 – Document Migration and System Setup</h3>
+<p>Current implementation activities include:</p>
+<ol>
+<li value="1"><strong>System and Company Setup</strong><ul><li>Review the existing JobTread account and company settings.</li><li>Establish the initial system structure based on Silver Peak's operations.</li><li>Review user access and permissions.</li></ul></li>
+<li value="2"><strong>Document Migration</strong><ul><li>Identify existing project documents and records for migration.</li><li>Organize documents by project and category.</li><li>Review file names, versions, and completeness before uploading.</li><li>Upload and organize documents in the appropriate JobTread project records.</li><li>Check that migrated documents are accessible and correctly filed.</li></ul></li>
+<li value="3"><strong>Project Structure and Organization</strong><ul><li>Set up project records and naming conventions.</li><li>Organize client and project information.</li><li>Review how existing project folders and records will be represented in JobTread.</li></ul></li>
+<li value="4"><strong>Initial Workflow and Feature Setup</strong><ul><li>Review JobTread features against Silver Peak's current procedures.</li><li>Identify the features and workflows that need to be configured.</li><li>Review templates, tasks, scheduling, documents, and other relevant project management functions.</li></ul></li>
+<li value="5"><strong>Review and Validation</strong><ul><li>Check migrated documents and system setup.</li><li>Identify missing information, duplicate files, or items requiring correction.</li><li>Test the initial setup before wider team adoption.</li></ul></li>
+</ol>
+<h3>JobTread Areas for Setup and Review</h3>
+<div class="tw"><table><tr><th>JobTread Area / Feature</th><th>Intended Use</th></tr><tr><td>Leads / CRM</td><td>Lead intake, qualification, consultation, and follow-up.</td></tr><tr><td>Estimates / Proposals</td><td>Design pricing and firm construction bids.</td></tr><tr><td>Contracts</td><td>Design and construction agreements and signed records.</td></tr><tr><td>Scheduling</td><td>Milestones, sequencing, and target dates.</td></tr><tr><td>Tasks</td><td>Assignments, due dates, follow-ups, punch-list and warranty tasks.</td></tr><tr><td>Selections</td><td>Client selections, finishes, and specifications.</td></tr><tr><td>Budget / Cost Codes</td><td>Project budget, cost tracking, and job costing.</td></tr><tr><td>Purchase Orders</td><td>Material orders and subcontractor commitments</td></tr><tr><td>Bills / Invoices</td><td>Vendor bills, client invoices, and payment tracking.</td></tr><tr><td>Change Orders</td><td>Scope, price, and schedule changes.</td></tr><tr><td>Daily Logs</td><td>Site progress, photos, and field documentation.</td></tr><tr><td>Files / Documents</td><td>Plans, contracts, permits, insurance, and closeout records.</td></tr><tr><td>Warranty / Service tracking</td><td>Warranty records and post-construction service requests.</td></tr></table></div>
+<h1>VI. MANAGEMENT DECISIONS AND APPROVAL</h1>
+<p>The following items require management direction or confirmation where the relevant process, authority, or standard has not yet been defined. Until confirmed, team members should follow the applicable contract, project requirements, and existing management direction.</p>
+<ul><li>Confirm current roles and assign an owner and backup for each SOP.</li><li>Identify who submits, tracks, and closes out the main building permit.</li><li>Define approval limits for purchases, subcontractor commitments, and unbudgeted expenses.</li><li>Define who reviews and approves subcontractor invoices before payment.</li><li>Confirm who owns the master project schedule and routine client updates.</li><li>Confirm inspection responsibilities and quality-control hold points.</li><li>Define the change approval process, including when signed forms are required and whether written text approval is acceptable.</li><li>Confirm punch-list sign-off and who authorizes client handover.</li><li>Confirm the required handover package for each project type.</li><li>Confirm workmanship warranty terms, manufacturer warranty handling, exclusions, and applicable legal requirements.</li><li>Assign a warranty coordinator and define intake, priority, inspection, assignment, and closure procedures.</li><li>Confirm record-retention periods and project-file access permissions.</li><li>Adopt a safety program and incident reporting procedure appropriate to company operations and applicable requirements.</li><li>Confirm testimonial approval and marketing consent requirements.</li><li>Approve the photo collection and marketing process, photo-transfer tool, and client consent requirements.</li><li>Confirm subcontractor insurance-document requirements and who can authorize exceptions or payment holds.</li><li>Confirm the remaining JobTread setup requirements, including project structure, templates, workflows, user permissions, and relevant integrations.</li><li>Confirm the person responsible for coordinating document migration and monitoring the completeness of migrated project records.</li><li>Confirm the process for reviewing and validating migrated documents before the team transitions to regular JobTread use.</li><li>Confirm which existing shared storage and tracking systems will remain in use during the implementation period.</li><li>Establish the transition process and target readiness criteria for using JobTread as the primary project management platform.</li></ul>
+<h1>VII. APPROVAL RECORDS</h1>
+<div class="tw"><table><tr><th>Review / approval</th><th>Name</th><th>Signature / date</th></tr><tr><td>Prepared by</td><td>Mary Jane Mangin</td><td>Nov 4, 2026</td></tr><tr><td>Reviewed by</td><td>Bernie Boclaras</td><td>Nov 24, 2026</td></tr><tr><td>Approved by</td><td>Bernie Boclaras</td><td>Dec 2, 2026</td></tr><tr><td>Effective date</td><td></td><td></td></tr><tr><td>Next review date</td><td></td><td></td></tr></table></div>
+<p>This approved SOP is an internal operational reference. It is not legal advice and does not replace signed client or subcontractor agreements, project-specific plans and specifications, permit conditions, professional advice, or applicable laws.</p>
+</div>
+<div class="foot">Silver Peak Design Build · SOP-PMD-001 · Version 1.2</div>
+</main>
+</div>
+<script>
+(function(){var c=document.getElementById('content'),t=document.getElementById('toc'),h='',n=0;
+c.querySelectorAll('h1,h2').forEach(function(e){e.id='s'+(++n);h+='<a class="'+(e.tagName=='H1'?'l1':'l2')+'" href="#'+e.id+'">'+e.textContent.replace(/</g,'&lt;')+'</a>'});t.innerHTML=h})();
+</script>
+</body>
+</html>
